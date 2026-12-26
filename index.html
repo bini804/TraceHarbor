@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceHarbor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#155aab;--t:#e4f0ff;--glow:#9fcdff">
+  <header>
+    <nav><b><i>≡</i>TraceHarbor</b><span>DISTRIBUTED SYSTEMS</span></nav>
+    <h1>Follow a request</h1>
+    <p>Find where time goes across nested service calls, including calls that run in parallel.</p>
+  </header>
+  <main>
+    <aside><h2>Request spans</h2>
+<label>ID, parent, service, start, end<textarea id="data" rows="12" spellcheck="false" maxlength="15000" wrap="off"></textarea></label>
+<small>Use milliseconds and a dash for the root parent. Each span must fit inside its parent.</small>
+<label>Latency budget (ms)<input id="budget" type="number" min="1" max="10000000" value="400"></label>
+<button id="go" class="primary">Analyze request →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Request waterfall</h2><span id="verdict" class="badge"></span></div>
+<div id="timeline"></div>
+<small>Select a span to inspect its duration. The dashed marker shows your budget.</small>
+<article id="detail"></article>
+<h2>Self time by service</h2>
+<div id="rank"></div>
+<details><summary>Concurrency profile</summary><p>Active spans include both callers and children. Intervals end before a new span starts at the same time.</p><div class="scroll" id="events"></div></details>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 TraceHarbor</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
