@@ -1,5 +1,7 @@
 # TraceHarbor
 
+![Engine](https://img.shields.io/badge/JavaScript-Browser-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 Find where a distributed request spends time when services run in parallel.
 
 ![TraceHarbor waterfall of eight spans showing a 480 ms request, five active spans at peak and 57 ms of gateway self time](./preview.png)
@@ -32,3 +34,34 @@ This is an offline trace inspector. It expects synchronized timestamps and canno
 ## Test and extend
 
 Run `node --test test.cjs` from this folder with Node.js 20 or newer. No package installation is needed. See [engine.js](./engine.js) for validation, aggregation and timing logic, [app.js](./app.js) for interactions and [style.css](./style.css) for layout.
+
+## Local walkthrough
+
+![Animated walkthrough of TraceHarbor showing latency budget with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. Python serves the static files on your computer. The calculations run in your browser. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/TraceHarbor.git
+cd TraceHarbor
+python -m http.server 8180 --bind 127.0.0.1
+```
+
+Visit [localhost on port 8180](http://127.0.0.1:8180/). Stop the server with Ctrl+C. With Node.js 20 or newer, run the tests from the same folder.
+
+```sh
+node --test test.cjs
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Request spans"] --> B["Timing analysis"]
+    B --> C["Latency budget"]
+```
+
